@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Заказать Kinza оптом — 4608 ₸ за блок | Sukkari Drinks</title>
-<meta name="description" content="Закажите Kinza оптом: 4608 ₸ за блок 24 банки. Укажите объём и город — откроется WhatsApp с готовым сообщением. Забираете своей машиной или поможем найти перевозчика по Казахстану и в Россию, оплата Kaspi или на ИП.">
+<title>Заказать Kinza оптом — $10.25 за блок | Sukkari Drinks</title>
+<meta name="description" content="Закажите Kinza оптом: $10.25 за блок 24 банки. Укажите объём и город — откроется WhatsApp с готовым сообщением. Забираете своей машиной или поможем найти перевозчика по Казахстану и в Россию, оплата Kaspi или на ИП.">
 <meta name="theme-color" content="#D62839">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Заказать Kinza оптом — 4608 ₸ за блок | Sukkari Drinks">
-<meta property="og:description" content="Закажите Kinza оптом: 4608 ₸ за блок 24 банки. Укажите объём и город — откроется WhatsApp с готовым сообщением. Забираете своей машиной или поможем найти перевозчика по Казахстану и в Россию, оплата Kaspi или на ИП.">
+<meta property="og:title" content="Заказать Kinza оптом — $10.25 за блок | Sukkari Drinks">
+<meta property="og:description" content="Закажите Kinza оптом: $10.25 за блок 24 банки. Укажите объём и город — откроется WhatsApp с готовым сообщением. Забираете своей машиной или поможем найти перевозчика по Казахстану и в Россию, оплата Kaspi или на ИП.">
 <meta property="og:image" content="/images/kinza-lineup.jpg">
 <meta property="og:locale" content="ru_RU">
 <link rel="icon" href="/sukkari-drinks.svg" type="image/svg+xml">
@@ -230,7 +230,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:16px;font-weig
       <p>1. Сколько блоков нужно?</p>
       <div class="stp"><button type="button" data-d="-1" aria-label="Меньше">−</button><input name="vol" type="number" inputmode="numeric" min="1" max="9999" value="10" aria-label="Количество блоков"><button type="button" data-d="1" aria-label="Больше">+</button></div>
       <div class="chp"><button type="button" data-v="10">10</button><button type="button" data-v="50">50</button><button type="button" data-v="100">100</button></div>
-      <div class="sum"><i>Итого</i><b id="sumV">46 080 ₸</b><span id="sumL">10 блоков × 4608 ₸ · без доставки</span></div>
+      <div class="sum"><i>Итого</i><b id="sumV">$102.50</b><span id="sumL">10 блоков × $10.25 · без доставки</span></div>
     </div>
     <div class="q" data-i="1">
       <p>2. Город доставки</p>
@@ -262,11 +262,11 @@ if(a.href.indexOf('wa.me')>-1)goal('whatsapp_click');else if(a.href.indexOf('tel
   function start(){if(!started){started=true;goal('quiz_start')}}
   function show(){qs.forEach(function(q,k){q.classList.toggle('on',k===i)});bar.style.width=((i+1)/qs.length*100)+'%';prev.style.display=i?'':'none';next.textContent=i===qs.length-1?'Получить расчёт':'Далее →';consent.style.display=i===qs.length-1?'':'none';}
   f.addEventListener('change',start);
-  var PRICE=4608,vin=f.vol,sumL=document.getElementById('sumL'),sumV=document.getElementById('sumV'),chips=f.querySelectorAll('.chp button');
-  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  var PRICE=1025,vin=f.vol,sumL=document.getElementById('sumL'),sumV=document.getElementById('sumV'),chips=f.querySelectorAll('.chp button');
+  function fmt(c){var d=Math.floor(c/100),r=c%100;return '$'+String(d).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(r?'.'+(r<10?'0':'')+r:'')}
   function word(n){var a=n%10,b=n%100;return a===1&&b!==11?'блок':a>=2&&a<=4&&(b<12||b>14)?'блока':'блоков'}
   function cnt(){var n=parseInt(vin.value,10);return n>0?Math.min(n,9999):0}
-  function upd(){var n=cnt();sumL.textContent=n?n+' '+word(n)+' × '+PRICE+' ₸ · без доставки':'Укажите количество блоков';sumV.textContent=n?fmt(n*PRICE)+' ₸':'—';chips.forEach(function(c){c.classList.toggle('on',+c.dataset.v===n)})}
+  function upd(){var n=cnt();sumL.textContent=n?n+' '+word(n)+' × '+fmt(PRICE)+' · без доставки':'Укажите количество блоков';sumV.textContent=n?fmt(n*PRICE):'—';chips.forEach(function(c){c.classList.toggle('on',+c.dataset.v===n)})}
   function setN(n){vin.value=Math.max(1,Math.min(9999,n));upd();start()}
   f.querySelectorAll('.stp button').forEach(function(b){b.onclick=function(){var n=cnt()||0,d=+b.dataset.d;setN(d>0?n+10:(n>10?Math.max(10,n-10):n))}});
   chips.forEach(function(c){c.onclick=function(){setN(+c.dataset.v)}});
@@ -275,7 +275,7 @@ if(a.href.indexOf('wa.me')>-1)goal('whatsapp_click');else if(a.href.indexOf('tel
   next.onclick=function(){
     if(i===0&&!cnt()){vin.focus();vin.classList.add('err');return}vin.classList.remove('err');
     if(i<qs.length-1){start();i++;goal('quiz_step'+(i+1));show();f.city.focus();return}
-    var city=f.city.value.trim(),n=cnt(),vol=n+' '+word(n)+' ('+fmt(n*PRICE)+' ₸ без доставки)';
+    var city=f.city.value.trim(),n=cnt(),vol=n+' '+word(n)+' ('+fmt(n*PRICE)+' без доставки)';
     if(!city){f.city.focus();f.city.classList.add('err');return}
     f.city.classList.remove('err');
     goal('lead_submit',{vol:vol,city:city});

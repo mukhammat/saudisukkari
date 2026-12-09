@@ -223,7 +223,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:16px;font-weig
       <p>1. Сколько блоков нужно?</p>
       <div class="stp"><button type="button" data-d="-1" aria-label="Меньше">−</button><input name="vol" type="number" inputmode="numeric" min="1" max="9999" value="10" aria-label="Количество блоков"><button type="button" data-d="1" aria-label="Больше">+</button></div>
       <div class="chp"><button type="button" data-v="10">10</button><button type="button" data-v="50">50</button><button type="button" data-v="100">100</button></div>
-      <div class="sum"><i>Итого</i><b id="sumV">46 080 ₸</b><span id="sumL">10 блоков × 4608 ₸ · без доставки</span></div>
+      <div class="sum"><i>Итого</i><b id="sumV">$102.50</b><span id="sumL">10 блоков × $10.25 · без доставки</span></div>
     </div>
     <div class="q" data-i="1">
       <p>2. Город доставки</p>
@@ -245,7 +245,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:16px;font-weig
     <h2 class="h2">8 вкусов в наличии — линейка, которую узнают на полке</h2>
     <p class="lead">Kinza — одна из самых популярных газировок Саудовской Аравии. Яркие вкусы для магазинов, кафе и маркетплейсов.</p>
     <div class="chips"><span>Cola</span><span>Diet Cola</span><span>Lemon</span><span>Lemon Zero</span><span>Citrus</span><span>Orange</span><span>Pomegranate</span><span>Blackcurrant</span></div>
-    <p style="color:var(--muted);font-size:15px;margin-top:18px">Банка 320 мл · блок 24 шт. · <b style="color:#D62839">4608&nbsp;₸ за блок</b>. Можно собрать ассорти из разных вкусов.</p>
+    <p style="color:var(--muted);font-size:15px;margin-top:18px">Банка 320 мл · блок 24 шт. · <b style="color:#D62839">$10.25 за блок</b>. Можно собрать ассорти из разных вкусов.</p>
   </div>
 </div></div>
   <div class="flv-track"><div class="flv-stage">
@@ -255,7 +255,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:16px;font-weig
         <span class="tag">Вкусы</span>
         <h2 class="h2">8 вкусов в наличии</h2>
         <div class="flv-name" id="flvName" aria-live="polite"><b>Cola</b><span>Классический вкус</span></div>
-        <p class="flv-meta">Банка 320 мл · блок 24 шт. · <b style="color:#D62839;white-space:nowrap">4608&nbsp;₸ за блок</b></p>
+        <p class="flv-meta">Банка 320 мл · блок 24 шт. · <b style="color:#D62839;white-space:nowrap">$10.25 за блок</b></p>
         <a class="btn" href="#quiz">Заказать</a>
       </div>
       <div class="flv-can">
@@ -288,7 +288,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:16px;font-weig
 <section id="faq"><div class="wrap">
   <h2 class="h2" style="text-align:center;margin:0 auto">Частые вопросы</h2>
   <div class="faq">
-    <details><summary>Сколько стоит Kinza оптом?</summary><p>4608 ₸ за блок из 24 банок по 320 мл. Перевозка до вашего города оплачивается отдельно — можете забрать своей машиной или мы поможем найти перевозчика.</p></details>
+    <details><summary>Сколько стоит Kinza оптом?</summary><p>$10.25 за блок из 24 банок по 320 мл. Перевозка до вашего города оплачивается отдельно — можете забрать своей машиной или мы поможем найти перевозчика.</p></details>
     <details><summary>Какая минимальная партия?</summary><p>Подскажем по вашему объёму — напишите, сколько нужно, и мы предложим вариант.</p></details>
     <details><summary>Как быстро отгрузите?</summary><p>Товар уже на складе в Казахстане, поэтому ждать поставку не нужно. Загрузим, как только подъедет ваша машина или найденный перевозчик.</p></details>
     <details><summary>Отправляете в Россию?</summary><p>Да. Своей доставки у нас нет, но поможем найти машину или перевозчика и отправим в Россию. Можно прислать и свою машину — загрузим.</p></details>
@@ -318,11 +318,11 @@ if(a.href.indexOf('wa.me')>-1)goal('whatsapp_click');else if(a.href.indexOf('tel
   function start(){if(!started){started=true;goal('quiz_start')}}
   function show(){qs.forEach(function(q,k){q.classList.toggle('on',k===i)});bar.style.width=((i+1)/qs.length*100)+'%';prev.style.display=i?'':'none';next.textContent=i===qs.length-1?'Получить расчёт':'Далее →';consent.style.display=i===qs.length-1?'':'none';}
   f.addEventListener('change',start);
-  var PRICE=4608,vin=f.vol,sumL=document.getElementById('sumL'),sumV=document.getElementById('sumV'),chips=f.querySelectorAll('.chp button');
-  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  var PRICE=1025,vin=f.vol,sumL=document.getElementById('sumL'),sumV=document.getElementById('sumV'),chips=f.querySelectorAll('.chp button');
+  function fmt(c){var d=Math.floor(c/100),r=c%100;return '$'+String(d).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(r?'.'+(r<10?'0':'')+r:'')}
   function word(n){var a=n%10,b=n%100;return a===1&&b!==11?'блок':a>=2&&a<=4&&(b<12||b>14)?'блока':'блоков'}
   function cnt(){var n=parseInt(vin.value,10);return n>0?Math.min(n,9999):0}
-  function upd(){var n=cnt();sumL.textContent=n?n+' '+word(n)+' × '+PRICE+' ₸ · без доставки':'Укажите количество блоков';sumV.textContent=n?fmt(n*PRICE)+' ₸':'—';chips.forEach(function(c){c.classList.toggle('on',+c.dataset.v===n)})}
+  function upd(){var n=cnt();sumL.textContent=n?n+' '+word(n)+' × '+fmt(PRICE)+' · без доставки':'Укажите количество блоков';sumV.textContent=n?fmt(n*PRICE):'—';chips.forEach(function(c){c.classList.toggle('on',+c.dataset.v===n)})}
   function setN(n){vin.value=Math.max(1,Math.min(9999,n));upd();start()}
   f.querySelectorAll('.stp button').forEach(function(b){b.onclick=function(){var n=cnt()||0,d=+b.dataset.d;setN(d>0?n+10:(n>10?Math.max(10,n-10):n))}});
   chips.forEach(function(c){c.onclick=function(){setN(+c.dataset.v)}});
@@ -331,7 +331,7 @@ if(a.href.indexOf('wa.me')>-1)goal('whatsapp_click');else if(a.href.indexOf('tel
   next.onclick=function(){
     if(i===0&&!cnt()){vin.focus();vin.classList.add('err');return}vin.classList.remove('err');
     if(i<qs.length-1){start();i++;goal('quiz_step'+(i+1));show();f.city.focus();return}
-    var city=f.city.value.trim(),n=cnt(),vol=n+' '+word(n)+' ('+fmt(n*PRICE)+' ₸ без доставки)';
+    var city=f.city.value.trim(),n=cnt(),vol=n+' '+word(n)+' ('+fmt(n*PRICE)+' без доставки)';
     if(!city){f.city.focus();f.city.classList.add('err');return}
     f.city.classList.remove('err');
     goal('lead_submit',{vol:vol,city:city});
